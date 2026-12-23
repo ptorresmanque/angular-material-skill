@@ -12,15 +12,15 @@ permissions:
 
 jobs:
   auditor:
+    name: Auditor con Python ${{ matrix.python }}
     runs-on: ubuntu-latest
+    container: python:${{ matrix.python }}-slim # Ubuntu ya no ofrece 3.9, la versión que trae macOS
     strategy:
+      fail-fast: false
       matrix:
-        python: ['3.9', '3.x']
+        python: ['3.9', '3']
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: ${{ matrix.python }}
       - run: python3 tests/test_audit.py
 
   ejemplos:
