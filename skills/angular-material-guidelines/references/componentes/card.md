@@ -14,7 +14,7 @@ Contenedor de contenido y acciones sobre **un solo tema**. Fuentes: [Angular Mat
 - Quieres poner una card dentro de otra: aplana la jerarquía o usa dividers.
 
 ## Variantes
-- `appearance="raised"` (elevated, la opción por defecto), `outlined` o `filled`.
+- `appearance="raised"` (elevated, la opción por defecto), `outlined` o `filled` (v20+).
 - Las tres tienen la misma funcionalidad, así que la elección es solo visual.
 - Usa una variante consistente por contexto. El default global se configura con `MAT_CARD_CONFIG`.
   - **Elevated:** separa más del fondo que filled.
@@ -23,7 +23,7 @@ Contenedor de contenido y acciones sobre **un solo tema**. Fuentes: [Angular Mat
 
 ## Estructura
 `mat-card` no agrega padding. Usa sus secciones, que aplican el padding estándar:
-- `mat-card-header`: contiene `mat-card-title`, `mat-card-subtitle` y opcionalmente `img mat-card-avatar`. Con `mat-card-title-group` puedes combinar título y subtítulo con una imagen (`matCardSmImage`, `matCardMdImage`, `matCardLgImage`, `matCardXlImage`).
+- `mat-card-header`: contiene `mat-card-title`, `mat-card-subtitle` y opcionalmente `img mat-card-avatar`. Con `mat-card-title-group` puedes combinar título y subtítulo con una imagen (`mat-card-sm-image`, `mat-card-md-image`, `mat-card-lg-image`, `mat-card-xl-image`).
 - `img mat-card-image`: imagen a todo el ancho.
 - `mat-card-content`: el contenido principal.
 - `mat-card-actions`: los botones. `align="start"` (por defecto) o `align="end"`.
@@ -46,9 +46,9 @@ Contenedor de contenido y acciones sobre **un solo tema**. Fuentes: [Angular Mat
 
 ## Ejemplo
 ```html
-<mat-card appearance="outlined" role="group" aria-labelledby="titulo-{{ p.id }}">
+<mat-card appearance="outlined" role="group" [attr.aria-labelledby]="'titulo-' + p.id">
   <mat-card-header>
-    <mat-card-title id="titulo-{{ p.id }}">
+    <mat-card-title [id]="'titulo-' + p.id">
       <a [routerLink]="['/productos', p.id]">{{ p.nombre }}</a>
     </mat-card-title>
     <mat-card-subtitle>{{ p.categoria }}</mat-card-subtitle>

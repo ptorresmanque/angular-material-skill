@@ -19,7 +19,7 @@ Cómo decidir si un componente propio o una librería de UI se reemplaza por Ang
 | Tabla con orden y paginación; `ngx-pagination` | `mat-table` + `matSort` + `mat-paginator` |
 | Spinner, loader; `ngx-spinner` | `mat-progress-spinner` / `mat-progress-bar` |
 | Datepicker, calendario para elegir fecha | `mat-datepicker` / `mat-date-range-input` |
-| Timepicker; `ngx-material-timepicker` | `mat-timepicker` (v19.1+) |
+| Timepicker; `ngx-material-timepicker` | `mat-timepicker` (v19+) |
 | Switch, toggle | `mat-slide-toggle`, o `mat-button-toggle-group` si las opciones son opuestas |
 | Tags, pills | `mat-chip-set` / `mat-chip-listbox` / `mat-chip-grid` |
 | Contador sobre un ícono | `matBadge` |
@@ -41,6 +41,8 @@ Cómo decidir si un componente propio o una librería de UI se reemplaza por Ang
 Si construyes uno de estos, úsalo sobre CDK (`Overlay`, `A11y`, `ListKeyManager`) y con tokens del tema, para que se vea y se comporte como Material.
 
 ## Configuración global en vez de wrappers
+
+Para colores, formas y densidad, ver `diseno/tema.md`.
 
 Si un wrapper solo existe para fijar defaults o estilos, reemplázalo por configuración global:
 

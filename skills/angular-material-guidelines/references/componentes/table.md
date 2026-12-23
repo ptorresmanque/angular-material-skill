@@ -25,7 +25,7 @@ Tabla de datos con estilo Material, construida sobre la tabla del CDK. Fuente: [
 
 ## Reglas
 - Ordena las columnas por importancia; lo más identificador va a la izquierda.
-- Alinea los números a la derecha, con el mismo formato y unidad en el encabezado. El texto va a la izquierda.
+- Alinea los números a la derecha (`th.num, td.num { text-align: end; }`: con la clase sola, `mat-table` gana), con el mismo formato y unidad en el encabezado. El texto va a la izquierda.
 - Usa encabezados cortos. Haz ordenables solo las columnas que tiene sentido ordenar (ver `sort.md`).
 - Siempre ten un estado vacío (`*matNoDataRow`) y uno de carga (una `mat-progress-bar` sobre la tabla).
 - Acciones por fila: hasta 2 `matIconButton` con `aria-label`; si son más, un menú ⋮. La acción principal también puede ser un enlace en la celda identificadora.
@@ -33,7 +33,7 @@ Tabla de datos con estilo Material, construida sobre la tabla del CDK. Fuente: [
 - Con muchos datos, usa paginación o carga incremental (ver `paginator.md`).
 
 ## Accesibilidad
-- Siempre lleva `aria-label` o `aria-labelledby` en la tabla. `[auditor: tabla-sin-label]`
+- Siempre lleva nombre: `aria-label`, `aria-labelledby` o un `<caption>` nativo. `[auditor: tabla-sin-label]`
 - Tiene `role="table"` por defecto. Cambia a `grid` o `treegrid` solo si además implementas la navegación por teclado.
 
 ## Ejemplo

@@ -24,8 +24,8 @@ Mensaje breve y no intrusivo en el borde inferior sobre el resultado de un proce
 ## Reglas
 - Texto corto (1–2 líneas), en pasado o presente, sin títulos ni íconos decorativos.
 - **Máximo una acción**, opcionalmente con un "Cerrar". La acción es un verbo corto ("Deshacer", "Ver").
-- **Si tiene acción, no le pongas `duration`**: quien usa lector de pantalla necesita tiempo para llegar a ella. Ciérralo cuando el usuario actúe.
-- Los mensajes sin acción se cierran solos (por ejemplo, 4–6 s, con un default global).
+- **Si tiene acción, no le pongas `duration`**: quien usa lector de pantalla necesita tiempo para llegar a ella. Ciérralo cuando el usuario actúe. `[auditor: snackbar-accion-con-duracion]`
+- **Sin acción, puede cerrarse solo (4–10 s), pero solo si el resultado también se ve en la página.** M3 pide evitar en web los snackbars que desaparecen sin otro aviso: quien ve poco o lee lento no alcanza a leerlos. Por ejemplo, el botón pasa de "Guardar" a "Guardado", o el elemento nuevo aparece en la lista. Si no hay otro aviso, agrega la acción "Cerrar" y no uses `duration`.
 - La acción del snackbar debe tener también otra forma de ejecutarse (atajo, menú): el snackbar no mueve el foco.
 - No cubras la navegación inferior ni el FAB: ajusta la posición si hace falta.
 
@@ -38,5 +38,7 @@ Mensaje breve y no intrusivo en el borde inferior sobre el resultado de un proce
 const ref = this.snackBar.open('Pedido eliminado', 'Deshacer'); // con acción: sin duration
 ref.onAction().subscribe(() => this.restaurar(pedido));
 
-this.snackBar.open('Cambios guardados', undefined, { duration: 5000 }); // sin acción
+// sin acción: se cierra solo porque el botón de la página también cambia a "Guardado"
+this.guardado.set(true);
+this.snackBar.open('Cambios guardados', undefined, { duration: 6000 });
 ```

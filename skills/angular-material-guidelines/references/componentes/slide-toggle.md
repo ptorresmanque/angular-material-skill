@@ -13,7 +13,7 @@ Interruptor de encendido y apagado; equivale al *switch* de M3. Fuentes: [Angula
 
 ## API clave
 - `checked`, `(change)`, `disabled`. Es compatible con formularios. No tiene estado indeterminate.
-- `labelPosition`, `hideIcon`, `fullWidth` (switch y label en extremos opuestos).
+- `labelPosition`, `hideIcon`, `fullWidth` (v22.1+: switch y label en extremos opuestos).
 - `MAT_SLIDE_TOGGLE_DEFAULT_OPTIONS`: defaults globales.
 
 ## Reglas

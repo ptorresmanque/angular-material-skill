@@ -11,6 +11,8 @@ Contenido lateral colapsable (normalmente navegación) junto al contenido princi
 - Ya hay otro componente de navegación principal en la misma pantalla: M3 pide usar solo uno.
 - El contenido es temporal y bloqueante: usa `MatDialog`. Si son acciones en móvil: usa `MatBottomSheet`.
 
+> **M3 Expressive** ya no recomienda el *navigation drawer*: propone un *navigation rail* expandible. Angular Material todavía no trae ese componente, así que `mat-sidenav` sigue siendo la opción correcta. No construyas un rail propio solo por esto.
+
 ## API clave
 - Estructura: `mat-sidenav-container` > `mat-sidenav` + `mat-sidenav-content`. Lo que no debe verse afectado (como el header) va fuera del container.
 - `mode`:

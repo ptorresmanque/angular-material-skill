@@ -24,7 +24,7 @@ Selección de un valor (o un rango) arrastrando sobre una pista. Fuentes: [Angul
 - No uses sliders de rango en vertical (M3).
 
 ## Accesibilidad
-- Cada thumb es un `<input type="range">`. Ponle `aria-label` o `aria-labelledby`. En un rango, ponlo en cada thumb ("Precio mínimo", "Precio máximo"). `[auditor: slider-sin-label]`
+- Cada thumb es un `<input type="range">`. Ponle `aria-label`, `aria-labelledby` o un `<label for>`. En un rango, ponlo en cada thumb ("Precio mínimo", "Precio máximo"). `[auditor: slider-sin-label]`
 - La pista activa e inactiva deben tener un contraste de al menos 3:1 con el fondo, o usa marcas con ese contraste.
 
 ## Ejemplo

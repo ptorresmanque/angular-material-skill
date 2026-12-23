@@ -1,6 +1,6 @@
 # Decisiones entre componentes
 
-Tablas para elegir entre componentes parecidos. Los lineamientos detallados de cada componente están en `componentes/<componente>.md`. Los umbrales numéricos ("≤ 5 opciones", "> 15") son reglas prácticas de UX, no valores oficiales.
+Tablas para elegir entre componentes parecidos. Los lineamientos detallados de cada componente están en `componentes/<componente>.md`. El límite de 5 opciones para radio es de Material 3. Los demás umbrales (como "> 15" para autocomplete) son reglas prácticas de UX.
 
 Contenido: [Acciones](#acciones) · [Formularios](#formularios) · [Selección](#selección) · [Mensajes y overlays](#mensajes-y-overlays) · [Navegación](#navegación-y-estructura) · [Datos](#mostrar-datos) · [Indicadores](#indicadores-y-utilidades)
 
@@ -34,7 +34,7 @@ Contenido: [Acciones](#acciones) · [Formularios](#formularios) · [Selección](
 | Componente | Úsalo cuando… | Evítalo cuando… |
 |---|---|---|
 | Checkbox | Hay selección múltiple, o es un booleano que se aplica al enviar ("Acepto los términos"). `indeterminate` para un "Seleccionar todo". | El cambio debe aplicarse al instante: usa Slide Toggle. |
-| Radio Button | Se elige una opción entre ≤ 5–7 y conviene verlas todas para comparar. | Son muchas: usa Select. |
+| Radio Button | Se elige una opción entre 5 o menos y conviene verlas todas para comparar. | Son muchas: usa Select. |
 | Slide Toggle | Es un on/off que se aplica de inmediato, sin botón Guardar (preferencias). | Requiere guardar, o las opciones son opuestas. |
 | Select | Se elige una opción entre muchas con poco espacio. Si no necesitas opciones con contenido enriquecido, usa `<select matNativeControl>` (la documentación lo prefiere por accesibilidad y móvil); `mat-select` para `multiple`, grupos u opciones personalizadas. | Son ≤ 5 opciones (Radio) o muchísimas con búsqueda (Autocomplete). |
 | Chips: `mat-chip-set` | Solo se muestran etiquetas (tags). | — |
@@ -47,11 +47,11 @@ La importancia del mensaje decide el componente.
 
 | Componente | Úsalo cuando… | Evítalo cuando… |
 |---|---|---|
-| Snackbar | Es una confirmación de importancia baja o media. Máximo una acción ("Deshacer"); si tiene acción, sin `duration` (el lector de pantalla necesita tiempo para llegar a ella). | El error es crítico y el usuario debe leerlo. |
+| Snackbar | Es una confirmación de importancia baja o media. Máximo una acción ("Deshacer"); si tiene acción, sin `duration`. Si se cierra solo, el resultado también debe verse en la página. | El error es crítico y el usuario debe leerlo. |
 | Dialog | Es información crítica o una decisión que bloquea el flujo. Máximo 2 acciones. En móvil, una tarea de varios pasos puede ir en un diálogo a pantalla completa. | La información es de baja prioridad (Snackbar) o solo hay que elegir opciones (Menu). |
 | Bottom Sheet | Hay acciones contextuales en móvil (compartir, opciones de archivo). | Estás en escritorio: usa Menu o Dialog. |
 | Menu | Hay acciones o navegación que salen de un botón (el ⋮ de una fila, el menú de usuario). Admite submenús. | El valor elegido debe quedar guardado en un form: usa Select. |
-| Tooltip | Es una etiqueta de botón de ícono o una pista breve no esencial. | La información es esencial, el usuario está en táctil o el contenido es interactivo. |
+| Tooltip | Es una etiqueta de botón de ícono o una pista breve no esencial. | La información es esencial, el usuario táctil la necesita (solo aparece al mantener presionado) o el contenido es interactivo. |
 
 ## Navegación y estructura
 

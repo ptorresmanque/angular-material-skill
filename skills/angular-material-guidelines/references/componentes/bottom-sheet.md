@@ -25,8 +25,8 @@ Panel modal anclado al borde inferior, pensado principalmente para móvil como a
 - Decide según el tamaño de pantalla con `BreakpointObserver`: bottom sheet en `Handset`, menú o diálogo en escritorio.
 
 ## Accesibilidad
-- Crea un `role="dialog"`. Dale nombre con `ariaLabel` en la configuración.
-- No uses `disableClose`: rompe el cierre con Escape que espera el patrón dialog.
+- Crea un `role="dialog"`. Dale nombre con `ariaLabel` en la configuración. `[auditor: bottom-sheet-sin-label]`
+- No uses `disableClose` `[auditor: overlay-disable-close]`: rompe el cierre con Escape que espera el patrón dialog.
 - Atrapa el foco mientras está abierto (`autoFocus`: `first-tabbable` por defecto, también `first-header`, `dialog` o un selector).
 - Si el elemento que lo abrió ya no existe (por ejemplo, un ítem de menú), devuelve el foco a mano en `afterDismissed()`.
 

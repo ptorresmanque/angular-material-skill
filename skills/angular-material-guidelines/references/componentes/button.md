@@ -23,7 +23,9 @@ En < v20 la API nueva no aplica estilos. `[auditor: api-boton-no-disponible]` En
 - Dentro de un `<form>`, un `<button>` sin `type` es `submit`. Pon `type="button"` en todos los botones que no envían el formulario.
 - Etiquetas con verbos concretos ("Guardar cambios", no "Aceptar"). No las escribas en MAYÚSCULAS: los lectores de pantalla las deletrean.
 - Para explicar por qué un botón está deshabilitado, usa `disabledInteractive` + `matTooltip`. Con `disabled` nativo el botón no recibe foco ni eventos. Si usas `disabledInteractive`, bloquea tú la acción.
-- Para acciones lentas, usa `showProgress` con un elemento `progressIndicator` (por ejemplo, `mat-progress-spinner`) en vez de cambiar el texto.
+- Para acciones lentas, muestra el avance dentro del propio botón y evita el doble envío:
+  - **v22+:** `[showProgress]` con un elemento `progressIndicator`.
+  - **< v22:** esas API no existen (no compila). Pon un `mat-spinner` pequeño con `aria-hidden="true"` y cambia el texto a "Guardando…".
 - Íconos: van antes del texto por defecto. Con `iconPositionEnd` van después (por ejemplo, "Enviar →").
 - `color` solo funciona con temas M2. En M3 los colores se ajustan con `mat.button-overrides`.
 - Usa el FAB extendido cuando el ícono solo no se entiende. Los mini FAB no admiten `extended`.
@@ -37,11 +39,17 @@ En < v20 la API nueva no aplica estilos. `[auditor: api-boton-no-disponible]` En
 ```html
 <div class="acciones">
   <button matButton type="button" (click)="cancelar()">Cancelar</button>
-  <button matButton="filled" type="submit" [disabled]="form.invalid"
-          [showProgress]="guardando()">
-    Guardar
-    <mat-progress-spinner progressIndicator mode="indeterminate" diameter="20"
-                          aria-label="Guardando" />
+  <button matButton="filled" type="submit" [disabled]="form.invalid || guardando()">
+    @if (guardando()) { <mat-spinner diameter="18" aria-hidden="true" /> }
+    {{ guardando() ? 'Guardando…' : 'Guardar' }}
   </button>
 </div>
+```
+
+En v22+ el botón trae el indicador integrado:
+```html v22
+<button matButton="filled" type="submit" [disabled]="form.invalid" [showProgress]="guardando()">
+  Guardar
+  <mat-progress-spinner progressIndicator mode="indeterminate" diameter="20" aria-label="Guardando" />
+</button>
 ```

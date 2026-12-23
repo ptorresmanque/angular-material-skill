@@ -20,7 +20,7 @@ Panel flotante y temporal con una lista de acciones. Fuentes: [Angular Material]
 - Submenús: un `mat-menu-item` con `[matMenuTriggerFor]`.
 - Contenido diferido: `<ng-template matMenuContent>`. Datos por ítem: `[matMenuTriggerData]`.
 - Posición: `xPosition` (`before` | `after`), `yPosition` (`above` | `below`), `overlapTrigger`.
-- Menú contextual: `matContextMenuTriggerFor`.
+- Menú contextual (clic derecho): `matContextMenuTriggerFor` (v20.1+). Casi nadie lo descubre: ofrece las mismas acciones también en un botón ⋮.
 - `MAT_MENU_DEFAULT_OPTIONS`: defaults globales.
 
 ## Reglas

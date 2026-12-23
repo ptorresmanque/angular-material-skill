@@ -11,7 +11,8 @@ Por ejemplo: Dialog solo para decisiones críticas y Snackbar para confirmacione
 | Pieza | Qué hace |
 |---|---|
 | **Skill** `angular-material-guidelines` | Se activa sola al escribir, revisar o auditar código con `@angular/material`. Detecta la versión del proyecto (la API `matButton="filled"` solo existe desde la v20) y aplica las reglas de decisión. Incluye **lineamientos completos para los 37 componentes** del catálogo: cuándo usarlo, cuándo no (y qué usar en su lugar), API clave, reglas, accesibilidad y un ejemplo correcto. |
-| **Auditor** `scripts/audit.py` | Revisa los templates `.html` y los templates inline de los `.ts`, y reporta incumplimientos con archivo y línea. Usa solo Python estándar, sin dependencias. |
+| **Guía de diseño visual** | Tema, modo oscuro, densidad, roles de color, tipografía, forma, elevación y espacio, y tres pantallas tipo (listado, formulario, lista y detalle) con sus estados de carga, vacío y error. |
+| **Auditor** `scripts/audit.py` | Revisa templates (`.html` e inline en los `.ts`), estilos (`.css`, `.scss`) y TypeScript, y reporta incumplimientos con archivo y línea. También detecta si falta el tema y si se usa una API que no existe en la versión del proyecto. Usa solo Python estándar, sin dependencias. |
 | **Inventario de wrappers** `audit.py --wrappers` | Reconoce los componentes, directivas y servicios de UI propios (`app-button`, `app-modal`, `ToastService`…, con nombres en inglés o español) y las librerías de terceros (ngx-toastr, sweetalert2, ng-select…). Indica si cada uno envuelve Material, si reimplementa algo que Material ya trae o si no tiene equivalente, y cuántos archivos lo usan. |
 | **Hook** `PostToolUse` | Después de cada edición que hace Claude, audita **solo las líneas modificadas**. Si hay un ERROR, Claude debe corregirlo antes de seguir. La deuda previa del archivo no se reporta. También avisa si Claude crea un componente que reimplementa uno de Material. Solo actúa en proyectos que dependen de `@angular/material`. |
 
@@ -64,6 +65,7 @@ También puedes ejecutar el auditor directamente:
 ```bash
 python3 skills/angular-material-guidelines/scripts/audit.py ruta/al/proyecto/src
 python3 skills/angular-material-guidelines/scripts/audit.py src --json
+python3 skills/angular-material-guidelines/scripts/audit.py src --info   # incluye los avisos informativos
 ```
 
 Termina con código de salida 1 si encuentra algún ERROR, así que sirve para CI.
@@ -87,10 +89,12 @@ El script solo propone candidatos. La skill guía a Claude para decidir con cada
 
 ### Reglas del auditor
 
-**ERROR**: la documentación de Angular Material lo exige ("must", "always").
+**ERROR**: la documentación de Angular Material lo exige ("must", "always"), o el código no funciona.
 
 | Regla | Detecta |
 |---|---|
+| `sin-tema` | El proyecto usa Angular Material sin ningún tema configurado |
+| `api-version` | API que no existe en la versión del proyecto (por ejemplo, `showProgress` antes de la v22) |
 | `icon-button-sin-label` | Botón de solo ícono sin `aria-label` |
 | `button-navega` / `a-sin-destino` | `<button routerLink>` en vez de `<a>`, o `<a>` con estilo de botón sin destino |
 | `api-boton-no-disponible` | API `matButton` usada en Angular Material < v20 |
@@ -101,7 +105,7 @@ El script solo propone candidatos. La skill guía a Claude para decidir con cada
 | `chip-sin-contenedor` / `chip-remove-en-icono` | Chip fuera de su contenedor, o `matChipRemove` fuera de un `<button>` |
 | `icono-clicable` | `mat-icon` con `(click)` |
 | `lista-multilinea-sin-titulo` | Ítem con `matListItemLine` sin `matListItemTitle` |
-| `datepicker-sin-toggle` / `datepicker-sin-confirmacion` | Datepicker sin `mat-datepicker-toggle` o sin `mat-datepicker-actions` |
+| `datepicker-sin-toggle` | Datepicker sin `mat-datepicker-toggle` |
 
 **WARN**: la documentación lo recomienda ("should", "avoid"), o la regla es heurística.
 
@@ -117,11 +121,23 @@ El script solo propone candidatos. La skill guía a Claude para decidir con cada
 | `menu-trigger-no-boton` | `matMenuTriggerFor` en algo que no es un botón |
 | `lista-interactiva` | `mat-list-item` clicable dentro de un `mat-list` común |
 | `tree-control-legacy` | `mat-tree` con `treeControl` |
-| `datepicker-sin-formato` | Campo de fecha sin `mat-hint` con el formato |
-| `boton-legacy` | Selector antiguo (`mat-flat-button`…) en v20+ |
+| `datepicker-sin-formato` / `datepicker-sin-confirmacion` | Campo de fecha sin `mat-hint` con el formato, o sin `mat-datepicker-actions` |
+| `color-fijo` | Colores escritos a mano en estilos de un proyecto con tema M3 |
+| `estilo-interno-material` / `token-a-mano` | Estilos sobre clases internas (`.mat-mdc-*`), o variables `--mat-*` definidas a mano |
+| `color-sin-efecto` | `color="primary"` y similares en un tema M3, donde no hacen nada |
+| `snackbar-accion-con-duracion` | Snackbar con acción que además se cierra solo |
+| `overlay-disable-close` / `bottom-sheet-sin-label` / `dialog-sin-titulo` | Overlay que bloquea Escape, o sin nombre accesible |
+| `boton-sin-type` | `<button (click)>` sin `type` dentro de un formulario: también lo envía |
+| `card-anidada` · `tab-sin-label` · `img-sin-alt` | Card dentro de card, pestaña sin nombre, imagen sin `alt` |
 | `reimplementa-material` | Solo en el hook, al crear un componente: reimplementa algo que Material ya trae |
 
-Si una WARN no aplica en un caso concreto, se silencia con un comentario en la línea anterior (`<!-- -->` en HTML, `//` en TS):
+**INFO**: sugerencia que no exige cambios.
+
+| Regla | Detecta |
+|---|---|
+| `boton-legacy` | Selector antiguo (`mat-flat-button`…) en v20+. Sigue funcionando |
+
+Si una WARN no aplica en un caso concreto, se silencia con un comentario en la línea anterior (`<!-- -->` en HTML, `//` en TS y SCSS, `/* */` en CSS):
 
 ```html
 <!-- mat-guidelines-ignore: select-pocas-opciones — filtro compacto en toolbar -->
@@ -139,8 +155,11 @@ skills/angular-material-guidelines/
 ├── references/
 │   ├── componentes/*.md      lineamientos de cada uno de los 37 componentes
 │   ├── decisiones.md         tablas para elegir entre componentes parecidos
+│   ├── diseno/*.md           tema, tokens y composición de pantallas
+│   ├── versiones.md          desde qué versión existe cada API
 │   └── wrappers.md           equivalencias para componentes propios y librerías
-└── scripts/audit.py          auditor (python3 audit.py --selftest)
+└── scripts/audit.py          auditor
+tests/                        pruebas del auditor y compilación de los ejemplos
 ```
 
 ## Fuentes
@@ -148,7 +167,16 @@ skills/angular-material-guidelines/
 - [material.angular.dev](https://material.angular.dev/components/categories): catálogo y API de componentes.
 - [m3.material.io](https://m3.material.io): guías de uso de Material Design 3.
 
-Los umbrales numéricos ("≤ 5 opciones") son reglas prácticas de UX, no valores oficiales.
+El límite de 5 opciones para radio es de Material 3. Los demás umbrales numéricos son reglas prácticas de UX.
+
+## Desarrollo
+
+```bash
+python3 tests/test_audit.py             # pruebas del auditor
+python3 tests/compile_examples.py 22    # compila los ejemplos con Angular Material 22 (también 20 y 21; necesita Node)
+```
+
+Ambas se ejecutan en GitHub Actions con cada cambio y una vez al mes.
 
 ## Licencia
 

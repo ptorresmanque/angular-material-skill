@@ -3,7 +3,7 @@
 Elección de **una** opción entre varias visibles. Fuentes: [Angular Material](https://material.angular.dev/components/radio/overview) · [M3](https://m3.material.io/components/radio-button/guidelines).
 
 ## Úsalo cuando
-- Se elige una sola opción entre pocas (≤ 5–7) y conviene verlas todas para compararlas: método de envío, tipo de cuenta.
+- Se elige una sola opción entre pocas (M3 recomienda 5 o menos) y conviene verlas todas para compararlas: método de envío, tipo de cuenta.
 
 ## No lo uses cuando
 - Son muchas opciones: usa `mat-select` o un autocomplete.
@@ -18,7 +18,7 @@ Elección de **una** opción entre varias visibles. Fuentes: [Angular Material](
 
 ## Reglas
 - Pon siempre los radios dentro de un `mat-radio-group`: es más fácil usarlos solo con teclado. La excepción es cuando el DOM lo impide (por ejemplo, radios en celdas de una tabla).
-- Lista vertical, ordenada de forma lógica (frecuencia, magnitud o alfabética).
+- Lista vertical (`mat-radio-group { display: grid; }`: por defecto quedan en una fila), ordenada de forma lógica (frecuencia, magnitud o alfabética).
 - Preselecciona una opción razonable, salvo que necesites obligar a elegir de manera consciente.
 - Usa labels cortos. Si hace falta, agrega texto de apoyo debajo, fuera del label interactivo.
 

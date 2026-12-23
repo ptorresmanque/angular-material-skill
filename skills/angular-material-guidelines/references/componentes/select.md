@@ -23,7 +23,7 @@ La documentación de Angular Material dice: **cuando sea posible, prefiere el `<
 - `mat-option` con `[value]`. Usa `mat-optgroup` para agrupar.
 - `multiple` es fijo: no lo enlaces a un valor que cambie. Usa `@if` para alternar entre dos selects.
 - `compareWith`: compara opciones cuando los valores son objetos.
-- Una opción con `[value]="null"` permite volver a "ninguno". `canSelectNullableOptions` hace seleccionable la opción null.
+- Una opción con `[value]="null"` permite volver a "ninguno". `canSelectNullableOptions` (v19.1+) hace seleccionable la opción null.
 - `mat-select-trigger`: personaliza el texto que se muestra en el campo.
 - `panelClass`, `panelWidth`, `disableOptionCentering`, `typeaheadDebounceInterval`.
 - `MAT_SELECT_CONFIG`: defaults globales.

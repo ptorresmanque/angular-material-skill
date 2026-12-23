@@ -3,7 +3,7 @@
 Indicador circular de progreso o actividad. Fuentes: [Angular Material](https://material.angular.dev/components/progress-spinner/overview) · [M3](https://m3.material.io/components/progress-indicators/guidelines).
 
 ## Úsalo cuando
-- La carga ocurre en un espacio compacto y centrado: dentro de un botón (con `showProgress`), en una card, en un panel o al cargar más ítems.
+- La carga ocurre en un espacio compacto y centrado: dentro de un botón, en una card, en un panel o al cargar más ítems.
 - Aplican las mismas esperas que en `progress-bar.md`: nada bajo 200 ms; indeterminate entre 200 ms y 5 s; determinate sobre 5 s.
 
 ## No lo uses cuando
@@ -19,11 +19,11 @@ Indicador circular de progreso o actividad. Fuentes: [Angular Material](https://
 ## Reglas
 - Céntralo en el elemento que carga.
 - Usa un tamaño acorde al contenedor: unos 20 px en botones y 40–48 px en paneles.
-- En botones, usa `showProgress` + `progressIndicator` en vez de reemplazar el botón (ver `button.md`).
+- En botones, no reemplaces el botón por un spinner: muéstralo dentro (en v22+ con `showProgress`; antes, a mano; ver `button.md`).
 - Usa el mismo tipo de indicador para el mismo proceso en toda la app.
 
 ## Accesibilidad
-- Tiene `role="progressbar"`. Siempre lleva `aria-label` o `aria-labelledby`. `[auditor: progress-sin-label]`
+- Tiene `role="progressbar"`. Lleva `aria-label` o `aria-labelledby`. `[auditor: progress-sin-label]` Si un texto visible ya dice lo mismo ("Guardando…"), márcalo como decorativo con `aria-hidden="true"`.
 - No cambies `aria-valuemin` ni `aria-valuemax`.
 
 ## Ejemplo

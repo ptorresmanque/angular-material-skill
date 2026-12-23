@@ -1,6 +1,6 @@
 ---
 name: angular-material-guidelines
-description: Lineamientos obligatorios para elegir y usar componentes de Angular Material (material.angular.dev) según Material Design 3, más un script que audita templates. Úsala SIEMPRE que escribas, generes, revises, refactorices o audites código Angular que use @angular/material — formularios, botones, mat-select, autocomplete, chips, dialog, snackbar, bottom sheet, menu, tooltip, sidenav, toolbar, tabs, stepper, expansion panel, table, paginator, list, card, tree, etc. — aunque el usuario no diga "lineamientos" y solo pida "crea un formulario", "haz la pantalla de listado", "agrega un modal de confirmación", "muestra un mensaje de guardado", "revisa la UI" o "audita el proyecto" en un proyecto Angular Material. También para reconocer wrappers y componentes UI propios (app-button, app-modal, ToastService…) o librerías como ngx-toastr, sweetalert2 o ng-select, y decidir si se reemplazan por Angular Material, y cuando un hook reporte hallazgos de `mat-guidelines`.
+description: Lineamientos obligatorios para elegir y usar componentes de Angular Material (material.angular.dev) según Material Design 3 y para su diseño visual (tema, colores, tipografía, densidad, modo oscuro, composición de pantallas), más un script que audita templates, estilos y TypeScript. Úsala SIEMPRE que escribas, generes, revises, refactorices o audites código Angular que use @angular/material — formularios, botones, mat-select, autocomplete, chips, dialog, snackbar, bottom sheet, menu, tooltip, sidenav, toolbar, tabs, stepper, expansion panel, table, paginator, list, card, tree, etc. — aunque el usuario no diga "lineamientos" y solo pida "crea un formulario", "haz la pantalla de listado", "agrega un modal de confirmación", "muestra un mensaje de guardado", "revisa la UI", "mejora el diseño", "agrega modo oscuro", "cambia los colores" o "audita el proyecto" en un proyecto Angular Material, y al editar SCSS que toque Material o variables --mat-sys. También para reconocer wrappers y componentes UI propios (app-button, app-modal, ToastService…) o librerías como ngx-toastr, sweetalert2 o ng-select, y decidir si se reemplazan por Angular Material, y cuando un hook reporte hallazgos de `mat-guidelines`.
 ---
 
 # Lineamientos Angular Material
@@ -21,10 +21,13 @@ Estos lineamientos existen para que todas las pantallas comuniquen igual: una so
    | solo ícono | `matIconButton` | `mat-icon-button` |
    | FAB / mini | `matFab` / `matMiniFab` | `mat-fab` / `mat-mini-fab` |
 
+   Otras API también tienen versión mínima (por ejemplo, `showProgress` en botones existe desde la v22): si dudas, revisa `references/versiones.md`. Nunca propongas una API que el proyecto no tiene.
+
    En v20+ los selectores legados siguen funcionando. No migres masivamente código existente salvo que te lo pidan; el código nuevo sí va con la API nueva. En < v20, `matButton="..."` no da error, pero queda **sin estilo**, así que nunca la uses ahí.
-2. **Respeta las convenciones del proyecto.** Mira si hay `MAT_FORM_FIELD_DEFAULT_OPTIONS` (appearance `fill` u `outline`) y síguelos para que la app sea consistente. Antes de crear una pieza de UI, ejecuta el inventario de wrappers (sección 5): si el proyecto ya tiene un wrapper que aporta valor, úsalo.
-3. **Elige el componente** con las reglas de la sección 2. Para comparar componentes parecidos, usa `references/decisiones.md`.
-4. **Antes de usar o revisar un componente, lee su archivo** en `references/componentes/<componente>.md` (índice al final de la sección 2). Cada archivo trae: cuándo usarlo, cuándo no (y qué usar en su lugar), API clave, reglas, accesibilidad y un ejemplo correcto. Las reglas marcadas `[auditor: id]` las verifica el script.
+2. **Detecta el tema** en los estilos globales de `angular.json`: M3 (`mat.theme`, `azure-blue`…), M2 (`m2-define-…`, `indigo-pink`…) o ninguno. Cambia lo que funciona: en M3, `color="primary"` no tiene efecto. Si no hay tema, dilo antes de seguir: sin él, los componentes no tienen colores ni tipografía. Ver `references/diseno/tema.md`.
+3. **Respeta las convenciones del proyecto.** Mira si hay `MAT_FORM_FIELD_DEFAULT_OPTIONS` (appearance `fill` u `outline`) y síguelos para que la app sea consistente. Antes de crear una pieza de UI, ejecuta el inventario de wrappers (sección 5): si el proyecto ya tiene un wrapper que aporta valor, úsalo.
+4. **Elige el componente** con las reglas de la sección 2. Para comparar componentes parecidos, usa `references/decisiones.md`.
+5. **Antes de usar o revisar un componente, lee su archivo** en `references/componentes/<componente>.md` (índice al final de la sección 2). Cada archivo trae: cuándo usarlo, cuándo no (y qué usar en su lugar), API clave, reglas, accesibilidad y un ejemplo correcto. Las reglas marcadas `[auditor: id]` las verifica el script.
 
 ## 2. Reglas de decisión
 
@@ -33,18 +36,18 @@ Estos lineamientos existen para que todas las pantallas comuniquen igual: una so
 - **Una sola `filled` por sección**: la acción final o principal (Guardar, Confirmar, Pagar). La acción importante pero no final va en `tonal`; la secundaria visible, en `outlined`; la de baja prioridad, en text (como "Cancelar"). `elevated` solo va sobre fondos con imagen o patrón.
 - `matIconButton` se usa para acciones compactas (toolbars, filas, cards) y **siempre** lleva `aria-label`. Un `matTooltip` no reemplaza el label.
 - **Un FAB por pantalla**, para la acción constructiva principal ("Nuevo pedido"). Usa `extended` si el ícono solo no se entiende.
-- Para mostrar por qué un botón está deshabilitado, usa `disabledInteractive` + tooltip. Para acciones lentas, `showProgress`.
+- Para mostrar por qué un botón está deshabilitado, usa `disabledInteractive` + tooltip. Para acciones lentas, muestra el avance dentro del botón: `showProgress` en v22+; antes, un `mat-spinner` pequeño a mano.
 
 ### Mensajes y overlays (elige según la importancia del mensaje)
-- **Snackbar**: confirmación de importancia baja o media ("Guardado", "Eliminado · Deshacer"). Máximo una acción y, si la tiene, sin `duration` (quien usa lector de pantalla necesita tiempo para llegar a ella). No sirve para errores críticos.
+- **Snackbar**: confirmación de importancia baja o media ("Guardado", "Eliminado · Deshacer"). Máximo una acción y, si la tiene, sin `duration` (quien usa lector de pantalla necesita tiempo para llegar a ella). Sin acción puede cerrarse solo, pero únicamente si el resultado también se ve en la página. No sirve para errores críticos.
 - **Dialog**: información crítica o una decisión que bloquea el flujo (confirmar una eliminación, un formulario corto). Máximo 2 acciones: confirmar (la más cercana al borde) y descartar. El título debe ser una pregunta concreta, no "¿Está seguro?". No uses Dialog para información de baja prioridad.
 - **Bottom Sheet**: acciones contextuales en **móvil** (compartir, opciones de archivo). En escritorio prefiere Menu o Dialog.
 - **Menu**: lista de **acciones** o navegación que sale de un botón. Si el valor elegido debe quedar guardado, usa Select.
-- **Tooltip**: solo pistas no esenciales o etiquetas de botones de ícono. No funciona en táctil ni sirve para contenido interactivo, y el elemento que lo lleva debe poder recibir foco.
+- **Tooltip**: solo pistas no esenciales o etiquetas de botones de ícono. En táctil solo aparece al mantener presionado, no sirve para contenido interactivo, y el elemento que lo lleva debe poder recibir foco.
 
 ### Formularios y selección
 - Todo `matInput`, `mat-select`, `mat-chip-grid` o `mat-date-range-input` va dentro de `<mat-form-field>` con `<mat-label>`, y con `<mat-error>` cuando tiene validaciones.
-- Pocas opciones a la vista (≤ 5) → `mat-radio-group`. Si son opuestas y compactas (lista/cuadrícula, día/semana/mes) → `mat-button-toggle-group`.
+- Pocas opciones a la vista (5 o menos, según M3) → `mat-radio-group`. Si son opuestas y compactas (lista/cuadrícula, día/semana/mes) → `mat-button-toggle-group`.
 - Muchas opciones → select. La documentación prefiere el nativo `<select matNativeControl>` cuando las opciones son texto simple. Usa `mat-select` para `multiple`, grupos u opciones con formato. Si son muchísimas, o hay que buscar o escribir libre → `mat-autocomplete`.
 - Todo campo lleva `mat-label`; el `placeholder` no es un label.
 - Se aplica **al instante** → `mat-slide-toggle`. Se aplica **al guardar** el form, o hay selección múltiple → `mat-checkbox` (`indeterminate` para "seleccionar todo").
@@ -83,6 +86,23 @@ Estos lineamientos existen para que todas las pantallas comuniquen igual: una so
 - **Divider**: solo cuando el espacio en blanco no alcanza para separar.
 - **mat-icon**: es decorativo por defecto. Si comunica algo, lleva texto oculto. Si es interactivo, va dentro de un `<button>`/`<a>` con label, nunca con `(click)` en el ícono.
 
+### Diseño visual
+Aplica al escribir estilos, crear una pantalla o cuando piden mejorar cómo se ve algo. Lee el archivo que corresponda:
+
+| Vas a… | Lee |
+|---|---|
+| Configurar o cambiar el tema, el modo oscuro, la densidad, la fuente, o personalizar un componente | `references/diseno/tema.md` |
+| Dar color, tipografía, forma, sombra o espacio a un componente propio | `references/diseno/tokens.md` |
+| Crear o rediseñar una pantalla (listado, formulario, detalle) | `references/diseno/pantallas.md` |
+
+Lo esencial:
+- **Colores y tipografía salen de tokens** (`var(--mat-sys-…)`), nunca de valores fijos. Respeta los pares: sobre `X` va `on-X`.
+- **Personaliza con los mixins** (`mat.theme-overrides`, `mat.<componente>-overrides`), nunca con clases internas (`.mat-mdc-…`), `::ng-deep` ni `!important`.
+- **Toda vista con datos tiene cuatro estados:** carga, vacío, sin resultados y error.
+- **Agrupa con espacio** antes que con líneas, cards o sombras.
+- **Diseña para 360 px y para escritorio, en claro y en oscuro.** Si puedes abrir la app, míralo en un navegador: que compile no significa que se vea bien.
+- Si piden un rediseño, propone opciones y espera la elección antes de programar.
+
 ### Lineamientos completos por componente
 Cada componente del catálogo tiene su archivo en `references/componentes/`. Léelo antes de usar o revisar ese componente.
 
@@ -98,32 +118,36 @@ Cada componente del catálogo tiene su archivo en `references/componentes/`. Lé
 
 ## 3. Verificación (obligatoria al terminar)
 
-Después de crear o modificar templates, ejecuta la auditoría sobre lo que tocaste. El script está en `scripts/audit.py`, dentro del directorio base de esta skill (se indica al cargarla):
+Después de crear o modificar templates, estilos o código que abra diálogos y snackbars, ejecuta la auditoría sobre lo que tocaste. El script está en `scripts/audit.py`, dentro del directorio base de esta skill (se indica al cargarla):
 
 ```bash
 python3 <directorio-de-esta-skill>/scripts/audit.py <archivos-o-carpetas>
 ```
 
 - Corrige siempre los **ERROR**.
-- Las **WARN** son heurísticas: corrígelas o, si en este caso la regla no aplica, deja en la línea anterior un comentario con justificación: `<!-- mat-guidelines-ignore: regla-id — motivo -->` (en un `.ts` con template inline, dentro del template).
-- El script también verifica las exigencias de accesibilidad de la documentación de cada componente:
-  - Labels obligatorios en tablas, paginadores, progress, listas, chips, tabs, grupos, steppers y sliders.
+- Las **WARN** son heurísticas: corrígelas o, si en este caso la regla no aplica, deja en la línea anterior un comentario con justificación: `<!-- mat-guidelines-ignore: regla-id — motivo -->` (`//` en TypeScript y SCSS, `/* */` en CSS).
+- Las **INFO** son sugerencias (selectores de botón antiguos). Se detallan con `--info`.
+- El script también verifica:
+  - Que cada API exista en la versión del proyecto, y que haya un tema configurado.
+  - En los estilos: colores fijos, clases internas de Material y variables `--mat-*` definidas a mano.
+  - En el TypeScript: snackbars con acción y `duration`, `disableClose` y bottom sheets sin `ariaLabel`.
+  - Labels en tablas, paginadores, progress, listas, chips, tabs, grupos, steppers y sliders.
   - `matBadgeDescription` en los badges y `sortActionDescription` en los encabezados ordenables.
   - Toggle, confirmación y formato en el datepicker.
   - Controles interactivos anidados.
   - Íconos clicables y listas multilínea sin `matListItemTitle`.
 - Hay reglas que el script no puede ver. Repásalas tú con el archivo del componente:
-  - Dialog vs Snackbar, y snackbars con acción y `duration`, en el `.ts`.
+  - Dialog vs Snackbar en el `.ts`.
   - Información esencial escondida en tooltips.
   - Tabs usadas como pasos.
   - Abuso de cards y Grid List usada como layout.
-  - La jerarquía de botones dentro de una card o toolbar.
+  - La jerarquía visual, los estados de la pantalla y cómo se ve en móvil y en modo oscuro (`references/diseno/pantallas.md`, lista de revisión).
 
 Si la skill se instaló como plugin (o se configuró el hook a mano), un **hook PostToolUse** en Edit/Write ejecuta esta auditoría sobre las líneas que editas en proyectos con `@angular/material`. También avisa (`reimplementa-material`) cuando creas un componente cuyo nombre corresponde a algo que Material ya trae. Cuando te devuelva hallazgos, resuélvelos antes de seguir.
 
 ## 4. Auditar un proyecto existente
 
-1. Ejecuta `audit.py src/` (agrega `--json` si necesitas procesar la salida).
+1. Ejecuta `audit.py src/` (agrega `--json` si necesitas procesar la salida). Si aparece `sin-tema`, es lo primero que hay que resolver: afecta a toda la app.
 2. Ejecuta `audit.py --wrappers src/` y evalúa cada resultado con los criterios de la sección 5.
 3. Haz la revisión manual de la sección 3 sobre los componentes principales.
 4. Entrega un reporte agrupado por regla: cuántos casos hay, los archivos y líneas, y la corrección propuesta. Ordena primero los ERROR. Agrega la tabla de wrappers con la decisión para cada uno.

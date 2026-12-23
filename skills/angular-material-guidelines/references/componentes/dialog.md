@@ -29,8 +29,8 @@ Ventana modal que bloquea la app hasta que el usuario decide o reconoce algo. Fu
 - El componente del diálogo devuelve el resultado con `close()`. La lógica de negocio queda en quien lo abrió.
 
 ## Accesibilidad
-- `role="dialog"`. Nómbralo con `mat-dialog-title` o con `ariaLabel` / `ariaLabelledBy` en la configuración.
-- No uses `disableClose` salvo para evitar pérdida de datos: rompe el Escape que espera el patrón.
+- `role="dialog"`. `[auditor: dialog-sin-titulo]` Nómbralo con `mat-dialog-title` o con `ariaLabel` / `ariaLabelledBy` en la configuración.
+- No uses `disableClose` salvo para evitar pérdida de datos: rompe el Escape que espera el patrón. `[auditor: overlay-disable-close]`
 - El foco queda atrapado mientras está abierto y vuelve al disparador al cerrar. Si el disparador desaparece (por ejemplo, un ítem de menú), usa `restoreFocus: false` y devuelve el foco a mano en `afterClosed()`.
 
 ## Ejemplo

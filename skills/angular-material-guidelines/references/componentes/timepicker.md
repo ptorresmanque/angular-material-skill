@@ -1,6 +1,6 @@
 # Timepicker — `mat-timepicker`
 
-Selección de la hora, escribiendo o eligiendo de una lista de opciones (Angular Material v19.1+). Fuentes: [Angular Material](https://material.angular.dev/components/timepicker/overview) · [M3](https://m3.material.io/components/time-pickers/guidelines).
+Selección de la hora, escribiendo o eligiendo de una lista de opciones (Angular Material v19+). Fuentes: [Angular Material](https://material.angular.dev/components/timepicker/overview) · [M3](https://m3.material.io/components/time-pickers/guidelines).
 
 ## Úsalo cuando
 - Hay que elegir una hora del día: reserva, horario de entrega.

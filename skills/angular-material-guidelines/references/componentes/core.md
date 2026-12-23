@@ -9,7 +9,7 @@ Piezas compartidas por otros componentes; casi nunca se usan solas. Fuente: [Ang
   - `provideMomentDateAdapter()`, `provideLuxonDateAdapter()` o `provideDateFnsAdapter()`, si necesitas parseo y zonas horarias más robustos.
 - **`MAT_DATE_LOCALE` / `MAT_DATE_FORMATS`:** fija el locale del proyecto (por ejemplo `'es-CL'`) y un formato de entrada único para toda la app.
 - **`ErrorStateMatcher`:** define cuándo se muestran los errores. Para que sea igual en toda la app, provéelo de forma global (`{ provide: ErrorStateMatcher, useClass: ShowOnDirtyErrorStateMatcher }`) en vez de configurarlo campo por campo.
-- **Theming:** usa `mat.theme(...)`, `mat.theme-overrides` y `mat.<componente>-overrides` en un solo archivo de estilos globales. No sobrescribas clases internas `.mdc-*` ni `.mat-mdc-*`: cambian entre versiones.
+- **Theming:** `mat.theme(...)`, `mat.theme-overrides` y `mat.<componente>-overrides`, en un solo archivo de estilos globales. Ver `../diseno/tema.md`.
 - **`MatRipple` y el pseudo-checkbox:** ver `ripple.md`.
 
 ## Reglas

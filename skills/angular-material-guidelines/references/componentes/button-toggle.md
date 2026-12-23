@@ -12,6 +12,8 @@ Botones conmutables agrupados; equivale al *segmented button* de M3. Fuentes: [A
 - Son acciones y no estados: usa botones.
 - Es navegación entre secciones de contenido: usa `mat-tab-group`.
 
+> **M3 Expressive** ya no recomienda los *segmented buttons*: propone los *connected button groups*, con casi la misma función. Angular Material todavía no los trae, así que `mat-button-toggle-group` sigue siendo la opción correcta.
+
 ## API clave
 - Por defecto se elige uno solo, y `value` y `ngModel` reflejan esa opción.
 - Con `multiple` funciona como checkboxes: el grupo no tiene `value` y no admite `ngModel`.

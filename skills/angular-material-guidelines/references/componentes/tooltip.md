@@ -11,7 +11,7 @@ Texto flotante breve que aparece al pasar el puntero o enfocar un elemento. Fuen
 ## No lo uses cuando
 - La información es esencial para completar la tarea: ponla visible (hint, texto de ayuda).
 - El contenido es interactivo (enlaces, botones) o largo: el tooltip no admite clics. Usa un `mat-menu`, un diálogo o texto en la página.
-- En interfaces táctiles es la única forma de ver la información: no hay hover.
+- Es la única forma de ver una información que el usuario táctil necesita. En táctil el tooltip sí aparece, pero solo al **mantener presionado**, y casi nadie lo descubre.
 - Repite exactamente el texto visible del elemento.
 
 ## API clave
@@ -20,7 +20,7 @@ Texto flotante breve que aparece al pasar el puntero o enfocar un elemento. Fuen
 - `MAT_TOOLTIP_DEFAULT_OPTIONS`: delays y posición por defecto para toda la app.
 
 ## Reglas
-- Una línea de texto, sin formato ni íconos.
+- Una línea de texto, sin formato ni íconos. Los *rich tooltips* de M3 (con título y botones) no existen en Angular Material: para eso usa un `mat-menu`, un diálogo o texto en la página.
 - Úsalo en elementos que reciben foco (botones, enlaces, inputs), no en `span`, `div` ni `mat-icon` sueltos. `[auditor: tooltip-no-enfocable]`
 - Usa una posición y unos delays consistentes en toda la app (configuración global).
 - En un botón de ícono, el tooltip complementa el `aria-label`, no lo reemplaza. `[auditor: icon-button-sin-label]`

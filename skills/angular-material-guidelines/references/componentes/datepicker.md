@@ -26,7 +26,7 @@ Ingreso de fechas, escribiendo o eligiendo en un calendario. Fuentes: [Angular M
 ## Reglas
 - Siempre comunica el formato ("DD-MM-AAAA") con un `mat-hint`. `[auditor: datepicker-sin-formato]`
 - Siempre incluye el toggle: es la única forma de abrir el calendario para usuarios móviles de lectores de pantalla, y en ChromeOS el atajo Alt+↓ no llega. `[auditor: datepicker-sin-toggle]`
-- Incluye los botones de confirmación (`mat-datepicker-actions`): la documentación pide habilitarlos siempre, para que quien usa tecnologías de asistencia confirme su elección. `[auditor: datepicker-sin-confirmacion]`
+- Incluye los botones de confirmación (`mat-datepicker-actions`) cuando elegir una fecha tenga consecuencias o el usuario pueda arrepentirse. La documentación es ambigua: su sección de accesibilidad dice "siempre", y la del componente, "en algunos casos". Por eso el auditor solo advierte. `[auditor: datepicker-sin-confirmacion]`
 - Explica con `mat-error` el motivo de cada error (fecha inválida, fuera de rango).
 - Para rangos, usa `comparisonStart`/`comparisonEnd` si hay que mostrar un período de comparación.
 
